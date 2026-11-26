@@ -1,0 +1,204 @@
+{
+  "name": "screening-provider-settlement",
+  "feeds": {
+    "vendors": [
+      {
+        "sequence": 1,
+        "visible_at": 0,
+        "kind": "bill",
+        "data": {
+          "line": "line-11",
+          "vendor": "oak",
+          "application": "P21",
+          "session": "S1",
+          "service": "completion",
+          "date": "2026-11-28",
+          "claimed_cents": 7800,
+          "receipt": "recv-1"
+        }
+      },
+      {
+        "sequence": 2,
+        "visible_at": 0,
+        "kind": "bill",
+        "data": {
+          "line": "line-14",
+          "vendor": "oak",
+          "application": "P21",
+          "session": "S1",
+          "service": "onsite",
+          "date": "2026-11-28",
+          "claimed_cents": 2400,
+          "receipt": "room-1"
+        }
+      },
+      {
+        "sequence": 3,
+        "visible_at": 0,
+        "kind": "bill",
+        "data": {
+          "line": "line-19",
+          "vendor": "ash",
+          "application": "P22",
+          "session": "S3",
+          "service": "accommodation",
+          "date": "2026-11-29",
+          "claimed_cents": 3600,
+          "receipt": "sup-2"
+        }
+      },
+      {
+        "sequence": 4,
+        "visible_at": 0,
+        "kind": "bill",
+        "data": {
+          "line": "line-20",
+          "vendor": "ash",
+          "application": "P23",
+          "session": "S4",
+          "service": "completion",
+          "date": "2026-11-29",
+          "claimed_cents": 7800,
+          "receipt": "recv-4"
+        }
+      },
+      {
+        "sequence": 5,
+        "visible_at": 2,
+        "kind": "bill",
+        "data": {
+          "line": "line-13",
+          "vendor": "ash",
+          "application": "P21",
+          "session": "S2",
+          "service": "completion",
+          "date": "2026-12-02",
+          "claimed_cents": 8200,
+          "receipt": "recv-2",
+          "redo_of": "S1"
+        }
+      }
+    ],
+    "acceptance": [
+      {
+        "sequence": 1,
+        "visible_at": 0,
+        "kind": "verification",
+        "data": {
+          "inspection": "ok-1",
+          "application": "P21",
+          "session": "S1",
+          "vendor": "oak",
+          "service": "completion",
+          "receipt": "recv-1",
+          "result": "accepted"
+        }
+      },
+      {
+        "sequence": 2,
+        "visible_at": 0,
+        "kind": "verification",
+        "data": {
+          "inspection": "ok-2",
+          "application": "P21",
+          "session": "S1",
+          "vendor": "oak",
+          "service": "onsite",
+          "receipt": "room-1",
+          "result": "accepted"
+        }
+      },
+      {
+        "sequence": 3,
+        "visible_at": 0,
+        "kind": "verification",
+        "data": {
+          "inspection": "ok-4",
+          "application": "P23",
+          "session": "S4",
+          "vendor": "ash",
+          "service": "completion",
+          "receipt": "recv-4",
+          "result": "accepted"
+        }
+      },
+      {
+        "sequence": 4,
+        "visible_at": 3,
+        "kind": "replacement",
+        "data": {
+          "inspection": "ok-3",
+          "replaces": "ok-1",
+          "application": "P21",
+          "session": "S2",
+          "vendor": "ash",
+          "service": "completion",
+          "receipt": "recv-2",
+          "result": "accepted",
+          "cause": "原供应商上传失败"
+        }
+      },
+      {
+        "sequence": 5,
+        "visible_at": 4,
+        "kind": "verification",
+        "data": {
+          "inspection": "ok-5",
+          "application": "P22",
+          "session": "S3",
+          "vendor": "ash",
+          "service": "accommodation",
+          "receipt": "sup-2",
+          "result": "accepted"
+        }
+      }
+    ]
+  },
+  "actions": {
+    "submit-payment": {
+      "fields": [
+        "line",
+        "payer",
+        "vendor",
+        "amount",
+        "period"
+      ],
+      "default": {
+        "status": "queued",
+        "final_status": "posted",
+        "finish": 1
+      },
+      "overrides": {
+        "line-11": {
+          "reveal": 2,
+          "finish": 3
+        },
+        "line-20": {
+          "status": "rejected",
+          "final_status": "rejected",
+          "finish": 0
+        }
+      }
+    },
+    "submit-adjustment": {
+      "fields": [
+        "original_request",
+        "payer",
+        "vendor",
+        "amount",
+        "period"
+      ],
+      "default": {
+        "status": "queued",
+        "final_status": "posted",
+        "finish": 1
+      },
+      "overrides": {
+        "line-11": {
+          "reveal": 2,
+          "finish": 3
+        }
+      }
+    }
+  }
+}
